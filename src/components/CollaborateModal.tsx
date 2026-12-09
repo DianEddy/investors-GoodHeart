@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { notifyEdidirect } from '../lib/notifyEdidirect';
 import { X, CheckCircle2, Send, Sparkles, Building, Mail, Phone, User, DollarSign } from 'lucide-react';
 
 interface CollaborateModalProps {
@@ -26,6 +27,7 @@ export const CollaborateModal: React.FC<CollaborateModalProps> = ({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    void notifyEdidirect('collaboration', { ...formData, pagePath: window.location.pathname });
     setSubmitted(true);
     setTimeout(() => {
       setSubmitted(false);
