@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { notifyEdidirect } from '../lib/notifyEdidirect';
 import {
   X,
   Lock,
@@ -140,6 +141,20 @@ export const GatedDocumentsModal: React.FC<GatedDocumentsModalProps> = ({
       qualifiedAt: new Date().toISOString()
     };
     setInvestorAuth(newAuth);
+    void notifyEdidirect('investor-access', {
+      firmName: newAuth.firmName,
+      contactName: newAuth.contactName,
+      role: newAuth.role,
+      email: newAuth.email,
+      fundSize: newAuth.fundSize,
+      typicalCheckSize: newAuth.typicalCheckSize,
+      isAccredited: newAuth.isAccredited,
+      investmentThesis: Array.isArray(newAuth.investmentThesis) ? newAuth.investmentThesis.join(', ') : String(newAuth.investmentThesis ?? ''),
+      linkedinOrWebsite: newAuth.linkedinOrWebsite,
+      notes: newAuth.notes,
+      document: selectedDocId,
+      pagePath: window.location.pathname,
+    });
     try {
       localStorage.setItem('gh_investor_auth', JSON.stringify(newAuth));
     } catch {
